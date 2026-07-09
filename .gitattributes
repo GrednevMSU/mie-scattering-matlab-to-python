@@ -1,0 +1,9 @@
+# Archived report is a generated artifact, not source — exclude from
+# GitHub's language statistics (it dwarfs the actual MATLAB/Python code).
+reports/v2/report.html linguist-generated=true
+reports/v1/verification_report.md linguist-generated=true
+reports/v2/verification_report.md linguist-generated=true
+
+# Ensure the two languages that matter are always detected/highlighted.
+*.m linguist-language=MATLAB
+*.py linguist-language=Python

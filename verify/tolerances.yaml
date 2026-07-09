@@ -1,0 +1,101 @@
+# tolerances.yaml — per-function-output numerical tolerances for the Mie
+# MATLAB->Python verification. Every threshold carries a one-line justification.
+#
+# Pass rule (per element):   PASS if (abs_err <= max_abs_err) OR (rel_err <= max_rel_err)
+#   - The OR combination lets near-zero values pass on the absolute floor while
+#     O(1) values are held to the relative bound.
+# An output PASSES for a fixture iff all its (gating) elements pass.
+#
+# Special statuses:
+#   - "exact" outputs (real_m, imag_m, x) are inputs echoed through the code and
+#     MUST match bit-for-bit (tol 0); any drift signals a plumbing bug.
+#   - Outputs flagged `non_scattering: info` are reported as INFO (non-gating)
+#     for any fixture whose reference qsca < non_scattering_qsca_floor: dividing
+#     a vanishing scattered power by another produces numerically indeterminate
+#     ratios (risk R8 / finding F2). Their scattering efficiencies are still
+#     hard-compared.
+
+defaults:
+  max_rel_err: 1.0e-12   # closed-form double-precision arithmetic
+  max_abs_err: 1.0e-15   # absolute floor for near-zero values
+
+non_scattering_qsca_floor: 1.0e-20   # below this, anisotropy ratios are indeterminate
+
+functions:
+
+  mie:
+    # 1x9 vector: [real_m imag_m x qext qsca qabs qb asy qratio]
+    outputs:
+      real_m:
+        max_rel_err: 0.0
+        max_abs_err: 0.0
+        justification: "echoed input real(m); must match exactly (plumbing gate)"
+      imag_m:
+        max_rel_err: 0.0
+        max_abs_err: 0.0
+        justification: "echoed input imag(m); must match exactly (plumbing gate)"
+      x:
+        max_rel_err: 0.0
+        max_abs_err: 0.0
+        justification: "echoed input size parameter; must match exactly (plumbing gate)"
+      qext:
+        max_rel_err: 1.0e-11
+        max_abs_err: 1.0e-13
+        justification: "closed-form 2/x^2 * sum((2n+1)Re(an+bn)); only besselj ULP (R2) + summation feed in"
+      qsca:
+        max_rel_err: 1.0e-11
+        max_abs_err: 1.0e-13
+        justification: "sum of |an|^2+|bn|^2 (positive terms, no cancellation); besselj ULP dominated (R2)"
+      qabs:
+        max_rel_err: 1.0e-9
+        max_abs_err: 1.0e-13
+        justification: "difference qext-qsca; catastrophic cancellation when qabs<<qext, so looser relative bound (R7,R15)"
+      qb:
+        max_rel_err: 1.0e-9
+        max_abs_err: 1.0e-13
+        justification: "|sum (2n+1)(-1)^n (an-bn)|^2; sign-alternating sum accumulates more ULP (R2,R3)"
+      asy:
+        max_rel_err: 1.0e-8
+        max_abs_err: 1.0e-10
+        non_scattering: info
+        justification: "ratio of summed coefficients over qsca; error growth in ratios (R15), indeterminate when non-scattering (R8)"
+      qratio:
+        max_rel_err: 1.0e-8
+        max_abs_err: 1.0e-10
+        non_scattering: info
+        justification: "qb/qsca; ratio error growth (R15), indeterminate when non-scattering (R8)"
+
+  mie_abcd:
+    # complex 4 x nmax matrix compared as real, imag, and modulus.
+    # nmax must match the reference exactly first (hard gate, risk R1).
+    outputs:
+      coeff_re:
+        max_rel_err: 1.0e-8
+        max_abs_err: 1.0e-12
+        justification: "Re of an,bn,cn,dn; half-integer complex-argument besselj at orders up to ~175 for x<=150 drifts to ~2e-9 rel (R2); 1e-8 calibrated to the extended envelope, abs floor confirms ~1e-12"
+      coeff_im:
+        max_rel_err: 1.0e-8
+        max_abs_err: 1.0e-12
+        justification: "Im of an,bn,cn,dn; complex-argument besselj drift grows with order/|Im(z)| (R2); 1e-8 for the x<=150 envelope, abs floor confirms ~1e-12"
+      coeff_abs:
+        max_rel_err: 1.0e-8
+        max_abs_err: 1.0e-12
+        justification: "modulus |coeff|; magnitude-stable invariant complementing re/im (R2); same envelope calibration"
+
+  getMieScatter:
+    # 1x3 vector: [mus g musp]
+    outputs:
+      mus:
+        max_rel_err: 1.0e-10
+        max_abs_err: 1.0e-12
+        justification: "mus = qsca * (pi d^2/4) * rho * 1e4; inherits qsca tol plus exact arithmetic"
+      g:
+        max_rel_err: 1.0e-8
+        max_abs_err: 1.0e-10
+        non_scattering: info
+        justification: "anisotropy = mie asy slot; ratio error growth (R15), indeterminate when non-scattering (R8)"
+      musp:
+        max_rel_err: 1.0e-8
+        max_abs_err: 1.0e-12
+        non_scattering: info
+        justification: "musp = mus*(1-g); inherits g's looser bound and its indeterminacy when non-scattering (R8): at m=1 MATLAB/Octave yield NaN (0*(1-NaN)) while the port yields finite ~1e-29"

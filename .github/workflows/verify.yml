@@ -1,0 +1,71 @@
+name: verify-mie-migration
+
+# Cloud reference witness #3 (the other two are the local MATLAB run committed
+# under reports/, and the client's own MATLAB run via ./verify.sh).
+#
+# GNU Octave is a SECOND, INDEPENDENT reference engine — not a replacement for
+# MATLAB. This job regenerates the golden outputs with Octave and gates on
+# Octave-vs-Python consistency. Tolerances are NOT loosened for Octave: if
+# Octave's half-integer complex-argument Bessel functions differ from MATLAB's
+# beyond tolerance, that is recorded (INFO tier) rather than hidden, and the
+# gate remains Octave-vs-Python.
+#
+# Badge:  ![verify](../../actions/workflows/verify.yml/badge.svg)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install GNU Octave (reference engine #3)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends octave
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Generate fixtures + golden reference (Octave, original code)
+        run: octave --norc --no-gui --eval "generate_fixtures; run_reference;"
+
+      - name: Verify corpus SHA-256 (auditability)
+        run: |
+          cd fixtures
+          python - <<'PY'
+          import json, hashlib
+          man = json.load(open("manifest.json"))
+          for fn, want in man["sha256"].items():
+              got = hashlib.sha256(open(fn, "rb").read()).hexdigest()
+              assert got == want, f"{fn}: {got} != {want}"
+              print(f"OK {fn} {got}")
+          PY
+
+      - name: Run comparison engine (gates job on Octave-vs-Python)
+        run: python -m verify.compare
+
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-report-octave
+          path: |
+            report.html
+            verification_report.md
+            reference_outputs/env.json
+            fixtures/manifest.json
+          if-no-files-found: warn
