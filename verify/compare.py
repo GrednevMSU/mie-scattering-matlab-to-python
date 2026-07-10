@@ -24,6 +24,7 @@ import base64
 import datetime as _dt
 import io
 import os
+import shutil
 import sys
 from dataclasses import dataclass, field
 from typing import Any
@@ -688,6 +689,15 @@ def main(argv=None) -> int:
     from verify import report
     report.write_html(data, args.html)
     report.write_md(data, args.md)
+
+    # Keep the reports/v2/ archive mirror in sync with the live top-level
+    # report so it can never drift into a stale/incorrect copy (v1 stays
+    # frozen on purpose as the pre-review-fixes historical snapshot).
+    if os.path.abspath(args.html) == os.path.join(_ROOT, "report.html"):
+        v2_dir = os.path.join(_ROOT, "reports", "v2")
+        os.makedirs(v2_dir, exist_ok=True)
+        shutil.copyfile(args.html, os.path.join(v2_dir, "report.html"))
+        shutil.copyfile(args.md, os.path.join(v2_dir, "verification_report.md"))
 
     c = data["counts"]
     print(f"[{data['overall']}]  pass={c['pass']} fail={c['fail']} "
