@@ -53,6 +53,8 @@ version = { file = "VERSION" }
 [tool.ruff]
 line-length = 100
 target-version = "py39"
+# notebooks use compact teaching style (inline imports, semicolons); not linted
+extend-exclude = ["notebooks", "scratchpad"]
 
 [tool.ruff.lint]
 # default rule set (pyflakes + pycodestyle-E) is active by default

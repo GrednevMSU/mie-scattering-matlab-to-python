@@ -464,10 +464,8 @@ def compute_coverage(ref_dir, floor):
     dg = sio.loadmat(os.path.join(ref_dir, "ref_getMieScatter.mat"),
                      squeeze_me=True)
     gnmed = np.real(np.atleast_1d(dg["nmed"]).astype(complex))
-    gdia = np.atleast_1d(dg["dia"]).astype(float)
     gnpar = np.atleast_1d(dg["npar"]).astype(complex)
     gimag = np.abs(np.imag(gnpar))
-    gx = np.pi * gdia * gnmed / np.atleast_1d(dg["lambda"]).astype(float)
 
     scenarios = [
         ("demoMie air (nmed=1, water sphere)",

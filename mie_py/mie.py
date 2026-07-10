@@ -75,8 +75,10 @@ def mie(m: complex, x: float, fix_nonscattering: bool = False) -> np.ndarray:
     x2 = x * x                                                    # line 21
 
     f = mie_abcd(m, x)                                            # line 22
-    anp = np.real(f[0, :]);  anpp = np.imag(f[0, :])             # line 23
-    bnp = np.real(f[1, :]);  bnpp = np.imag(f[1, :])             # line 24
+    anp = np.real(f[0, :])                                        # line 23
+    anpp = np.imag(f[0, :])
+    bnp = np.real(f[1, :])                                        # line 24
+    bnpp = np.imag(f[1, :])
 
     # Displaced arrays for the asymmetry parameter (lines 25-29, p. 120).
     # Preallocated zeros; columns 0:n1 hold orders 2..nmax; last column stays 0.

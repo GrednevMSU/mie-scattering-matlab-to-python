@@ -5,7 +5,7 @@
 **Executive summary.** This report confirms that the Python translation of the Mie light-scattering code reproduces the original MATLAB results. The two implementations were run on 714 independent input cases (8 documented usage scenarios, seeded and reproducible) and their outputs agree to about 1.9e-09 in relative terms (~9 matching significant digits), within the agreed engineering tolerances (every value passing the absolute-or-relative test). Verified envelope: tissue-optics refractive indices with absorbing particles, size parameter x from 0.05 to 150 (spheres up to ~10 µm). No correctness defects were found in the delivered original code; the only intentional differences from MATLAB are documented (suppressed console output, and a NaN-vs-finite value in the physically-undefined no-scattering case) and do not affect any verified quantity. Bottom line: the migration can be trusted within the stated envelope.
 
 - Checks: **15** passed, **0** failed, **6** info, **0** deviation
-- Generated: 2026-07-10 14:57:41
+- Generated: 2026-07-10 15:39:46
 - Reference engine: MATLAB 25.1 (MACA64)
 - Python: 3.14.6, numpy 2.5.1, scipy 1.18.0
 - Corpus seed: 20260707
