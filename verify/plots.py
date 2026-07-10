@@ -71,13 +71,24 @@ def scatter_ref_vs_py(ref, py, version, date, figures_dir=None):
     else:
         rs, ps = ref, py
 
-    fig, ax = plt.subplots(figsize=(6.4, 6.0))
+    fig, ax = plt.subplots(figsize=(7.6, 6.4))
     ax.scatter(rs, ps, s=4, alpha=0.35, color="#1f77b4", linewidths=0)
     lim = max(np.max(np.abs(rs)), np.max(np.abs(ps))) if rs.size else 1.0
     line = np.array([-lim, lim])
     ax.plot(line, line, color="crimson", lw=1, label="y = x (perfect agreement)")
     ax.set_xscale("symlog", linthresh=1e-6)
     ax.set_yscale("symlog", linthresh=1e-6)
+    # Sparse decade-only ticks (every 3rd decade) — dense symlog ticks
+    # otherwise collide into unreadable text on the shared +/- log axis.
+    loc = matplotlib.ticker.SymmetricalLogLocator(linthresh=1e-6, base=10, subs=[1.0])
+    for axis in (ax.xaxis, ax.yaxis):
+        axis.set_major_locator(loc)
+        axis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.set_xticks(ax.get_xticks()[::3])
+    ax.tick_params(axis="x", labelrotation=45, labelsize=8)
+    ax.tick_params(axis="y", labelsize=8)
+    for lbl in ax.get_xticklabels():
+        lbl.set_ha("right")
     ax.set_xlabel("MATLAB reference value")
     ax.set_ylabel("Python port value")
     ax.set_title("MATLAB reference vs Python port\n"
