@@ -1,11 +1,11 @@
-# Mie Scattering — MATLAB → Python Verification (v2)
+# Mie Scattering — MATLAB → Python Verification (1.0.0)
 
 ## Result: **PASSED**
 
 **Executive summary.** This report confirms that the Python translation of the Mie light-scattering code reproduces the original MATLAB results. The two implementations were run on 714 independent input cases (8 documented usage scenarios, seeded and reproducible) and their outputs agree to about 1.9e-09 in relative terms (~9 matching significant digits), within the agreed engineering tolerances (every value passing the absolute-or-relative test). Verified envelope: tissue-optics refractive indices with absorbing particles, size parameter x from 0.05 to 150 (spheres up to ~10 µm). No correctness defects were found in the delivered original code; the only intentional differences from MATLAB are documented (suppressed console output, and a NaN-vs-finite value in the physically-undefined no-scattering case) and do not affect any verified quantity. Bottom line: the migration can be trusted within the stated envelope.
 
 - Checks: **15** passed, **0** failed, **6** info, **0** deviation
-- Generated: 2026-07-09 15:47:47
+- Generated: 2026-07-10 14:57:41
 - Reference engine: MATLAB 25.1 (MACA64)
 - Python: 3.14.6, numpy 2.5.1, scipy 1.18.0
 - Corpus seed: 20260707
@@ -95,9 +95,9 @@ _Pass rule: PASS if (abs err <= abs tol) OR (rel err <= rel tol). PASS is tagged
 
 Seed `20260707`. SHA-256 of the input fixtures:
 
-- `inputs_mie.mat`: `10babbaf7926f9e61bdfecfe2f4fd5381b0cd6eebc0e891b9364b0800ff7067b`
-- `inputs_mie_abcd.mat`: `4c3a51aec1055b17108696587b6a2ac6b75e03f508910af52e9a8472f0aaf727`
-- `inputs_getMieScatter.mat`: `8cf0aad49bd958ec4ca4aaeab414a65eb85ee1b109c5d51b8f4c2e4463858646`
+- `inputs_mie.mat`: `140c68a815560956fae2929e155571b7adf3eade23e14ba315a2a512f2066b8f`
+- `inputs_mie_abcd.mat`: `1e034284d890304bacb8eac4f3339a4e460c4a06882bcbe92f299c5fdab2e8d5`
+- `inputs_getMieScatter.mat`: `ae58420ef433966254d0a0a893555e84c8d06011e39f429dd245956f8bf8d4d0`
 
 ## Scope & limitations
 

@@ -33,13 +33,13 @@ import scipy
 import scipy.io as sio
 import yaml
 
-# Make the sibling `python_src` package importable when run as a script.
+# Make the sibling `mie_py` package importable when run as a script.
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(_HERE)
 if _ROOT not in sys.path:
     sys.path.insert(0, _ROOT)
 
-from python_src import get_mie_scatter, mie, mie_abcd  # noqa: E402
+from mie_py import get_mie_scatter, mie, mie_abcd  # noqa: E402
 
 
 # ==========================================================================
@@ -288,6 +288,10 @@ def compare_mie(ref_dir, tol, floor, fix_nonscattering):
     _finalize(fr)
     # x==0 branch exact-equality check (TASK 3)
     fr.x0_check = _check_x0_exact(ids, ref_res, py_res)
+    # raw data for aggregate figures (TASK 1): efficiency columns 3..8
+    cols = slice(3, 9)
+    fr.raw = {"ref": ref_res[:, cols].ravel(), "py": py_res[:, cols].ravel(),
+              "x": x, "rem": np.real(m), "ref_res": ref_res, "py_res": py_res}
     return fr
 
 
@@ -340,6 +344,7 @@ def compare_getmiescatter(ref_dir, tol, floor, fix_nonscattering):
             nm, ids, ref_res[:, j], py_res[:, j], specs[nm],
             scattering, fix_nonscattering))
     _finalize(fr)
+    fr.raw = {"ref": ref_res.ravel(), "py": py_res.ravel()}
     return fr
 
 
@@ -369,6 +374,7 @@ def compare_mie_abcd(ref_dir, tol, fix_nonscattering):
         parts[key]._wrel = -1.0     # running worst-rel magnitude
 
     fr = FunctionResult(name="mie_abcd", n_fixtures=n)
+    raw_ref, raw_py = [], []   # subsampled coeff values for the scatter figure
     for k in range(n):
         ref_c = np.asarray(coeffs[k])
         try:
@@ -419,6 +425,12 @@ def compare_mie_abcd(ref_dir, tol, fix_nonscattering):
                 st.worst_abs_py = float(pf[wa])
             st.series.append((ids[k], s["max_rel"] if s["max_rel"] > 0 else np.nan,
                               True))
+        # subsample this fixture's coefficients (re & im) for the scatter figure
+        step = max(1, ref_c.size // 8)
+        raw_ref.append(np.real(ref_c).ravel()[::step])
+        raw_ref.append(np.imag(ref_c).ravel()[::step])
+        raw_py.append(np.real(py_c).ravel()[::step])
+        raw_py.append(np.imag(py_c).ravel()[::step])
 
     for st in parts.values():
         if st.n_fail > 0:
@@ -428,6 +440,8 @@ def compare_mie_abcd(ref_dir, tol, fix_nonscattering):
             st.pass_branch = _pass_branch(st._relall, st._absall)
         fr.outputs.append(st)
     _finalize(fr)
+    fr.raw = {"ref": (np.concatenate(raw_ref) if raw_ref else np.array([])),
+              "py": (np.concatenate(raw_py) if raw_py else np.array([]))}
     return fr
 
 
@@ -610,9 +624,20 @@ def run(ref_dir, tol_path, notes_path, fix_nonscattering=False):
             manifest = {}
 
     total_fixtures = sum(fr.n_fixtures for fr in functions)
+
+    # aggregate convergence figures (TASK 1)
+    from verify import plots
+    rtols = sorted({float(os_["max_rel_err"])
+                    for f in tol.get("functions", {}).values()
+                    for os_ in f.get("outputs", {}).values()
+                    if float(os_.get("max_rel_err", 0)) > 0})
+    figs_dir = os.path.join(_ROOT, "reports", "figures")
+    date = _dt.datetime.now().strftime("%Y-%m-%d")
+    figures = plots.build_all(functions, rtols, _read_version(), date, figs_dir)
+
     return {
         "overall": overall,
-        "version": "v2",
+        "version": _read_version(),
         "generated": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "fix_nonscattering": fix_nonscattering,
         "engine_env": env,
@@ -626,10 +651,20 @@ def run(ref_dir, tol_path, notes_path, fix_nonscattering=False):
                    "total": n_pass + n_fail + n_info + n_dev,
                    "fixtures": total_fixtures},
         "functions": functions,
+        "figures": figures,
         "coverage": compute_coverage(ref_dir, floor),
         "branch_map": compute_branch_map(mie_fr),
         "scope": extract_scope(notes_path, tol),
     }
+
+
+def _read_version() -> str:
+    """Report version, read from the VERSION file (default 1.0.0)."""
+    try:
+        with open(os.path.join(_ROOT, "VERSION"), encoding="utf-8") as fh:
+            return fh.read().strip() or "1.0.0"
+    except OSError:
+        return "1.0.0"
 
 
 def main(argv=None) -> int:

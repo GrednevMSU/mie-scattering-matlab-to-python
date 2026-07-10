@@ -229,6 +229,25 @@ def render_html(data: dict) -> str:
             f"<td>{_badge(fr.status)}</td></tr>")
     P.append("</table></div>")
 
+    # convergence visualizations (TASK 1)
+    figs = data.get("figures", {})
+    if figs:
+        P.append("<h2>Convergence visualizations</h2>")
+        cap = {
+            "scatter": "MATLAB reference vs Python port for every numeric value "
+                       "(symmetric-log axes). Points on the red y=x line agree.",
+            "histogram": "Distribution of relative errors across all gated "
+                         "outputs; dashed lines mark the per-output tolerances.",
+            "heatmap": "Worst relative error across the (size parameter x, "
+                       "Re m) plane — shows where in the envelope error "
+                       "concentrates (high-order complex Bessel, risk R2).",
+        }
+        for key in ("scatter", "histogram", "heatmap"):
+            if figs.get(key):
+                P.append(f"<img class='resid' alt='{key}' "
+                         f"src='data:image/png;base64,{figs[key]}'>")
+                P.append(f"<p class='just'>{html.escape(cap[key])}</p>")
+
     # scenario coverage matrix
     P.append("<h2>Scenario coverage matrix</h2>")
     P.append("<div class='scroll'><table>")

@@ -5,7 +5,7 @@ Included so the migration mirrors the original file-for-file. The numeric core
 it exercises is identical to repeated :func:`get_mie_scatter` calls, which are
 verified directly.
 
-Run as a script: ``python -m python_src.demo_mie``
+Run as a script: ``python -m mie_py.demo_mie``
 """
 from __future__ import annotations
 

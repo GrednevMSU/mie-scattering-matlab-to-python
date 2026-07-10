@@ -80,7 +80,7 @@ The original MATLAB in `matlab_src/` is treated as the source of truth and is
 points to `fixtures/` (inputs are *data*, not code, so the test set cannot be
 biased by the port). `run_reference.m` runs the unmodified MATLAB on that corpus
 and stores the golden outputs in `reference_outputs/`. The Python port in
-`python_src/` mirrors the MATLAB function-for-function. `verify/compare.py`
+`mie_py/` mirrors the MATLAB function-for-function. `verify/compare.py`
 re-runs the port on the *same* inputs, compares every output against the golden
 reference using the documented per-output tolerances in `verify/tolerances.yaml`,
 and renders `report.html` (+ a Markdown copy). The process exits non-zero on any
@@ -93,7 +93,7 @@ failure, so it doubles as a CI gate.
         │  run_reference.m      ──►  reference_outputs/ref_*.mat + env.json  (golden outputs)
         ▼
    ┌─────────────────┐        same inputs        ┌──────────────────────┐
-   │  MATLAB / Octave │◄─────────────────────────►│  python_src/ (PORT)  │
+   │  MATLAB / Octave │◄─────────────────────────►│  mie_py/ (PORT)  │
    └─────────────────┘                            └──────────────────────┘
                      \                            /
                       \        verify/compare.py /  (tolerances.yaml)
@@ -125,7 +125,7 @@ verification. A complex medium index (`nmed`) is outside the verified envelope
 
 ```
 matlab_src/            original MATLAB (untouched)
-python_src/            Python port (numpy/scipy)
+mie_py/            Python port (numpy/scipy)
 verify/                compare.py, report.py, tolerances.yaml
 generate_fixtures.m    build the seeded input corpus  -> fixtures/
 run_reference.m        run original MATLAB            -> reference_outputs/
