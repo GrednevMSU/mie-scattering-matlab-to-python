@@ -70,6 +70,25 @@ jobs:
             fixtures/manifest.json
           if-no-files-found: warn
 
+  pytest:
+    # Standalone unit tests against committed MATLAB golden values — no
+    # MATLAB/Octave needed. Runs on several Python versions.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package + test deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: pytest
+        run: pytest -q
+
   notebook:
     runs-on: ubuntu-latest
     steps:
