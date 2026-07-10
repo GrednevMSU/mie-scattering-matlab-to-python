@@ -23,6 +23,11 @@ dependencies = [
 dynamic = ["version"]
 
 [project.optional-dependencies]
+# minimal set to run the Python verification + render report.html (Docker uses this)
+report = [
+    "pyyaml>=5.4",
+    "matplotlib>=3.4",
+]
 dev = [
     "pytest>=7",
     "pyyaml>=5.4",
