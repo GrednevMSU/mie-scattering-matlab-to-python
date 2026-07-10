@@ -17,4 +17,24 @@ from .get_mie_scatter import get_mie_scatter
 from .mie import mie
 from .mie_abcd import mie_abcd
 
-__all__ = ["mie", "mie_abcd", "get_mie_scatter", "matlab_round"]
+
+def _version() -> str:
+    try:
+        from importlib.metadata import PackageNotFoundError, version
+        try:
+            return version("mie-scattering-verified")
+        except PackageNotFoundError:
+            pass
+    except Exception:  # pragma: no cover
+        pass
+    import os
+    vf = os.path.join(os.path.dirname(os.path.dirname(__file__)), "VERSION")
+    try:
+        with open(vf, encoding="utf-8") as fh:
+            return fh.read().strip()
+    except OSError:  # pragma: no cover
+        return "0.0.0"
+
+
+__version__ = _version()
+__all__ = ["mie", "mie_abcd", "get_mie_scatter", "matlab_round", "__version__"]

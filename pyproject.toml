@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mie-scattering-verified"
+description = "Verified Python port of the Mätzler (2002) Mie scattering routines and the Jacques/Brown getMieScatter wrapper, with a MATLAB numerical-equivalence harness."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "N. Grednev" }]
+keywords = ["mie-scattering", "optics", "matlab", "verification", "numpy", "scipy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pyyaml>=5.4",
+    "matplotlib>=3.4",
+    "jupyter>=1.0",
+    "nbconvert>=7",
+    "nbformat>=5",
+    "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/GrednevMSU/mie-scattering-matlab-to-python"
+Source = "https://github.com/GrednevMSU/mie-scattering-matlab-to-python"
+
+# The installable library is the port itself; verify/, tests/, bench/ are
+# repo-only tooling (available via an editable `pip install -e .[dev]`).
+[tool.setuptools]
+packages = ["mie_py"]
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+# default rule set (pyflakes + pycodestyle-E) is active by default
+extend-select = ["I"]   # import sorting
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
