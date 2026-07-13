@@ -192,7 +192,7 @@ below; contact for a quote).
 This repository is a **worked Basic→Standard example** end to end. *Prices depend
 on code size, algorithm complexity, and required envelope — contact for a quote.*
 
-**Contact:** [nikgrednev@gmail.com](mailto:nikgrednev@gmail.com) ·
+**Contact:** [grednevnv@my.msu.ru](mailto:grednevnv@my.msu.ru) ·
 [github.com/GrednevMSU](https://github.com/GrednevMSU)
 
 ---
