@@ -326,7 +326,7 @@ def render_html(data: dict) -> str:
 
     # scope
     P.append("<h2>Scope &amp; limitations</h2>")
-    P.append("<p class='meta'>Auto-generated from VERIFICATION_NOTES.md and "
+    P.append("<p class='meta'>Auto-generated from docs/VERIFICATION_NOTES.md and "
              "tolerances.yaml.</p>")
     scope = data.get("scope", {})
     if scope.get("ranges_md"):

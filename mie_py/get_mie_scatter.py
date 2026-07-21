@@ -1,4 +1,4 @@
-"""Port of ``getMieScatter`` from ``matlab_src/getMieScatter-v1.m``
+"""Port of ``getMieScatter`` from ``harness/matlab_src/getMieScatter-v1.m``
 (S. Jacques 2009; corrections R. Brown 2017).
 
 Converts a single Mie result into tissue-optics coefficients
@@ -26,7 +26,7 @@ def get_mie_scatter(lambda_: float, dia: float, fv: float,
                     fix_nonscattering: bool = False) -> np.ndarray:
     """Scattering / anisotropy / reduced-scattering for a sphere suspension.
 
-    Reference: ``matlab_src/getMieScatter-v1.m`` lines 21-65.
+    Reference: ``harness/matlab_src/getMieScatter-v1.m`` lines 21-65.
 
     Parameters
     ----------
@@ -41,7 +41,7 @@ def get_mie_scatter(lambda_: float, dia: float, fv: float,
         Particle refractive index (may be complex = absorbing).
     nmed : complex
         Medium refractive index (may be complex; the verified corpus keeps it
-        real — see ORIGINAL_CODE_FINDINGS.md finding F4 on complex ``nmed``).
+        real — see docs/ORIGINAL_CODE_FINDINGS.md finding F4 on complex ``nmed``).
     verbose : bool, optional
         If ``True``, print the original's stdout report line (line 63). The
         original **always** prints; this port suppresses it by default as a

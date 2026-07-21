@@ -5,8 +5,8 @@
 # reference_outputs/ (the MATLAB golden) IS committed so the Python side and
 # the Docker image can reproduce report.html without MATLAB/Octave.
 fixtures/inputs_*.mat
-# NOTE: the root report.html / verification_report.md ARE committed as the
-# latest golden (viewable on GitHub). `./verify.sh` regenerates them locally.
+# NOTE: the root report.html AND reports/verification_report.md ARE committed
+# as the latest golden (viewable on GitHub). `./verify.sh` regenerates them.
 
 # python build / packaging
 *.egg-info/

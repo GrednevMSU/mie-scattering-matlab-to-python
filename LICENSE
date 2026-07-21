@@ -3,14 +3,13 @@ MIT License
 Copyright (c) 2026 N. Grednev
 
 This license covers the Python port (mie_py/), the verification harness
-(verify/, generate_fixtures.m, run_reference.m, tests/, bench/), the
-documentation, and the reports in this repository — i.e. the work created by the
-repository author.
+(harness/, tests/, bench/), the documentation, and the reports in this
+repository — i.e. the work created by the repository author.
 
-It does NOT cover the original MATLAB source files in matlab_src/ (mie.m,
-mie_abcd.m by C. Mätzler, 2002; getMieScatter.m, demoMie.m by S. Jacques, 2009,
-updated by R. Brown, 2017), which are third-party academic code with their own
-terms — see THIRD_PARTY_NOTICES.md.
+It does NOT cover the original MATLAB source files in harness/matlab_src/
+(mie.m, mie_abcd.m by C. Mätzler, 2002; getMieScatter.m, demoMie.m by
+S. Jacques, 2009, updated by R. Brown, 2017), which are third-party academic
+code with their own terms — see THIRD_PARTY_NOTICES.md.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

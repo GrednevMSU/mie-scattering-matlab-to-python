@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Repository reorganized for a clean first impression: root now holds only
+  `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `verify.sh`/`verify.bat`,
+  `report.html`, and `mie_py/`. `generate_fixtures.m`, `run_reference.m`, the
+  original `matlab_src/`, and the comparison engine (formerly `verify/`) now
+  live under `harness/`; methodology docs moved under `docs/`;
+  `verification_report.md` moved under `reports/`. **No numerical content,
+  fixture bytes, hashes, or reported results changed** — see
+  `docs/CORPUS_CHANGELOG.md`.
+
 ## [1.0.0] — 2026-07-10
 
 First public release: verified Python port of the Mätzler (2002) Mie routines

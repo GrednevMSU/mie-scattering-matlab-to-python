@@ -1,12 +1,12 @@
 function bench_matlab()
 % bench_matlab  Time the ORIGINAL MATLAB mie() over representative x values.
 %   Writes bench/matlab_timing.json (read by bench/benchmark.py).
-%   Uses MATLAB's timeit (auto warmup + best-of-many). Never modifies matlab_src.
+%   Uses MATLAB's timeit (auto warmup + best-of-many). Never modifies harness/matlab_src.
 %   Octave/MATLAB compatible.
 
     here   = fileparts(mfilename('fullpath'));
     root   = fileparts(here);
-    srcdir = fullfile(root, 'matlab_src');
+    srcdir = fullfile(root, 'harness', 'matlab_src');
 
     % stage the original mie/mie_abcd under callable (hyphen-free) names
     stage = fullfile(tempdir(), sprintf('mie_bench_%d', round(1e6*mod(now,1))));

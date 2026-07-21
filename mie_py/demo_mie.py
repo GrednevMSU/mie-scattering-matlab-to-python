@@ -1,4 +1,4 @@
-"""Port of the ``demoMie`` script (``matlab_src/demoMie-v1.m``, S. Jacques 2009).
+"""Port of the ``demoMie`` script (``harness/matlab_src/demoMie-v1.m``, S. Jacques 2009).
 
 Plotting/console driver — **excluded from numerical verification** (risk R16).
 Included so the migration mirrors the original file-for-file. The numeric core

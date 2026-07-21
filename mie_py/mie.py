@@ -1,4 +1,4 @@
-"""Port of ``mie`` from ``matlab_src/mie-v1.m`` (C. Mätzler, 2002).
+"""Port of ``mie`` from ``harness/matlab_src/mie-v1.m`` (C. Mätzler, 2002).
 
 Assembles the Mie scattering efficiencies from the coefficients returned by
 :func:`mie_abcd`. Bug-for-bug faithful to the original.
@@ -14,7 +14,7 @@ from .mie_abcd import mie_abcd
 def mie(m: complex, x: float, fix_nonscattering: bool = False) -> np.ndarray:
     """Mie efficiencies for refractive-index ratio ``m`` and size parameter ``x``.
 
-    Reference: ``matlab_src/mie-v1.m`` lines 15-47; Bohren & Huffman (1983)
+    Reference: ``harness/matlab_src/mie-v1.m`` lines 15-47; Bohren & Huffman (1983)
     pp. 103, 119-122, 477.
 
     Parameters

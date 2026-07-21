@@ -41,7 +41,7 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Generate fixtures + golden reference (Octave, original code)
-        run: octave --norc --no-gui --eval "generate_fixtures; run_reference;"
+        run: octave --norc --no-gui --eval "addpath('harness'); generate_fixtures; run_reference;"
 
       - name: Verify corpus SHA-256 (auditability)
         run: |
@@ -56,7 +56,7 @@ jobs:
           PY
 
       - name: Run comparison engine (gates job on Octave-vs-Python)
-        run: python -m verify.compare
+        run: python -m harness.compare
 
       - name: Upload verification report
         if: always()
@@ -65,7 +65,7 @@ jobs:
           name: verification-report-octave
           path: |
             report.html
-            verification_report.md
+            reports/verification_report.md
             reference_outputs/env.json
             fixtures/manifest.json
           if-no-files-found: warn

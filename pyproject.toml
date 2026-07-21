@@ -42,7 +42,7 @@ dev = [
 Homepage = "https://github.com/GrednevMSU/mie-scattering-matlab-to-python"
 Source = "https://github.com/GrednevMSU/mie-scattering-matlab-to-python"
 
-# The installable library is the port itself; verify/, tests/, bench/ are
+# The installable library is the port itself; harness/, tests/, bench/ are
 # repo-only tooling (available via an editable `pip install -e .[dev]`).
 [tool.setuptools]
 packages = ["mie_py"]

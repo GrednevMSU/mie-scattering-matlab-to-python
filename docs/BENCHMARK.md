@@ -25,7 +25,7 @@ Single-machine, single-call timing of the core `mie()` routine across representa
 | 100 | 121 | 1524.5 | 1602.2 | 0.95× |
 | 150 | 173 | 1743.1 | 1760.6 | 0.99× |
 
-![benchmark](bench/figures/benchmark.png)
+![benchmark](../bench/figures/benchmark.png)
 
 ## Interpretation
 

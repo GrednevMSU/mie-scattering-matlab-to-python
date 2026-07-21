@@ -7,7 +7,7 @@ __pycache__
 build
 dist
 report.html
-verification_report.md
+reports/verification_report.md
 fixtures/inputs_*.mat
 notebooks/*.ipynb
 reports/figures

@@ -1,12 +1,12 @@
 function run_reference()
 % run_reference  Produce golden reference outputs from the ORIGINAL MATLAB.
 %
-%   Loads every fixture in  fixtures/inputs_*.mat, calls the UNMODIFIED
-%   Mie code in ./matlab_src/, and writes:
-%       reference_outputs/ref_mie.mat          (-v7)
-%       reference_outputs/ref_mie_abcd.mat     (-v7)
-%       reference_outputs/ref_getMieScatter.mat(-v7)
-%       reference_outputs/env.json             (engine / platform metadata)
+%   Loads every fixture in  ../fixtures/inputs_*.mat, calls the UNMODIFIED
+%   Mie code in ./matlab_src/ (sibling of this script), and writes:
+%       ../reference_outputs/ref_mie.mat          (-v7)
+%       ../reference_outputs/ref_mie_abcd.mat     (-v7)
+%       ../reference_outputs/ref_getMieScatter.mat(-v7)
+%       ../reference_outputs/env.json             (engine / platform metadata)
 %
 %   The originals are named  mie-v1.m / mie_abcd-v1.m / getMieScatter-v1.m.
 %   Hyphens are illegal MATLAB identifiers, so the functions cannot be called
@@ -16,10 +16,11 @@ function run_reference()
 %
 %   Octave- and MATLAB-compatible. Run:  run_reference
 %
-%   See VERIFICATION_NOTES.md; consumed by verify/compare.py (Phase 5).
+%   See docs/VERIFICATION_NOTES.md; consumed by harness/compare.py (Phase 5).
 
-    root    = this_dir();
-    srcdir  = fullfile(root, 'matlab_src');
+    here    = this_dir();               % harness/ (this script's own dir)
+    root    = fileparts(here);          % repository root
+    srcdir  = fullfile(here, 'matlab_src');
     fixdir  = fullfile(root, 'fixtures');
     outdir  = fullfile(root, 'reference_outputs');
     if ~exist(outdir, 'dir'); mkdir(outdir); end

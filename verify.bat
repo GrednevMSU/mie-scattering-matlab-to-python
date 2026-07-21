@@ -28,9 +28,9 @@ echo ^>^> MATLAB engine detected: %ENGINE% (using: %MATLAB_BIN%)
 REM ---- 2. generate fixtures + reference outputs ---------------------------
 echo ^>^> [%ENGINE%] generating fixtures and golden reference outputs ...
 if "%ENGINE%"=="matlab" (
-  "%MATLAB_BIN%" -nodisplay -nosplash -batch "generate_fixtures; run_reference;" || goto :fail
+  "%MATLAB_BIN%" -nodisplay -nosplash -batch "addpath('harness'); generate_fixtures; run_reference;" || goto :fail
 ) else (
-  octave --norc --no-gui --eval "generate_fixtures; run_reference;" || goto :fail
+  octave --norc --no-gui --eval "addpath('harness'); generate_fixtures; run_reference;" || goto :fail
 )
 
 REM ---- 3. Python venv + compare -------------------------------------------
@@ -45,7 +45,7 @@ python -m pip install --quiet --upgrade pip
 python -m pip install --quiet -r requirements.txt
 
 echo ^>^> running the comparison engine ...
-python -m verify.compare
+python -m harness.compare
 set "CODE=%ERRORLEVEL%"
 
 REM ---- 4. open report -----------------------------------------------------

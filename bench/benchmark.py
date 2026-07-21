@@ -9,7 +9,7 @@ Methodology (documented, no cherry-picking):
   * Same machine, same fixed input m = 1.4 + 0.01i.
   * Results VARY with hardware, BLAS, and load; absolute numbers are indicative.
 
-Outputs: prints a table, writes BENCHMARK.md and bench/figures/benchmark.png.
+Outputs: prints a table, writes docs/BENCHMARK.md and bench/figures/benchmark.png.
 Run MATLAB timings first (optional):  matlab -batch "bench_matlab" / octave ...
 """
 from __future__ import annotations
@@ -96,7 +96,8 @@ def make_chart(py_rows, mat):
     os.makedirs(figdir, exist_ok=True)
     fig.savefig(os.path.join(figdir, "benchmark.png"), dpi=130)
     plt.close(fig)
-    return os.path.join("bench", "figures", "benchmark.png")
+    # relative to docs/BENCHMARK.md, where this link is embedded
+    return os.path.join("..", "bench", "figures", "benchmark.png")
 
 
 def write_md(py_rows, mat, chart_rel):
@@ -161,7 +162,7 @@ def write_md(py_rows, mat, chart_rel):
                  "sides and is left as documented future work.")
     lines.append("- The point of this project is **numerical equivalence**, not "
                  "speed; timing is provided for transparency.")
-    with open(os.path.join(_ROOT, "BENCHMARK.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(_ROOT, "docs", "BENCHMARK.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
 
@@ -179,7 +180,7 @@ def main():
             mt = mat["time_us"][i]
             line += f"  {mt:>9.1f}  {r['time_us']/mt:.2f}x"
         print(line)
-    print("wrote BENCHMARK.md" + (f" + {chart_rel}" if chart_rel else ""))
+    print("wrote docs/BENCHMARK.md" + (f" + {chart_rel}" if chart_rel else ""))
 
 
 if __name__ == "__main__":

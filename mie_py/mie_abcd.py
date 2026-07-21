@@ -1,8 +1,8 @@
-"""Port of ``mie_abcd`` from ``matlab_src/mie_abcd-v1.m`` (C. Mätzler, 2002).
+"""Port of ``mie_abcd`` from ``harness/matlab_src/mie_abcd-v1.m`` (C. Mätzler, 2002).
 
 Computes the Mie coefficients ``a_n, b_n, c_n, d_n`` for orders ``n = 1 … nmax``.
 Bug-for-bug faithful to the original; intentional deviations are documented in
-ORIGINAL_CODE_FINDINGS.md and the divergence handling in VERIFICATION_NOTES.md
+docs/ORIGINAL_CODE_FINDINGS.md and the divergence handling in docs/VERIFICATION_NOTES.md
 section 3.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from ._compat import matlab_round
 def mie_abcd(m: complex, x: float) -> np.ndarray:
     """Mie coefficient matrix ``[a_n; b_n; c_n; d_n]`` for ``n = 1 … nmax``.
 
-    Reference: ``matlab_src/mie_abcd-v1.m`` lines 10-28; Bohren & Huffman (1983)
+    Reference: ``harness/matlab_src/mie_abcd-v1.m`` lines 10-28; Bohren & Huffman (1983)
     pp. 100, 477.
 
     Parameters

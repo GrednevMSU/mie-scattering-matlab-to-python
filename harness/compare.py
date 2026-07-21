@@ -2,8 +2,8 @@
 
 Loads the golden reference outputs produced by ``run_reference.m`` (MATLAB or
 Octave), re-runs the Python port on the *same* inputs, computes per-output
-absolute/relative error against ``verify/tolerances.yaml``, and emits a
-self-contained ``report.html`` plus ``verification_report.md``.
+absolute/relative error against ``harness/tolerances.yaml``, and emits a
+self-contained ``report.html`` plus ``reports/verification_report.md``.
 
 Pass rule per element:  PASS if (abs_err <= max_abs_err) OR (rel_err <= max_rel_err).
 Every PASS is qualified so the reader knows which branch carried it:
@@ -12,10 +12,10 @@ Every PASS is qualified so the reader knows which branch carried it:
 Exit code is non-zero if any gating check fails (CI-friendly).
 
 Usage:
-    python -m verify.compare
-    python -m verify.compare --fix-nonscattering   # run port with the F2 fix
+    python -m harness.compare
+    python -m harness.compare --fix-nonscattering   # run port with the F2 fix
 
-See VERIFICATION_NOTES.md for the verification strategy and risk table.
+See docs/VERIFICATION_NOTES.md for the verification strategy and risk table.
 """
 from __future__ import annotations
 
@@ -625,7 +625,7 @@ def run(ref_dir, tol_path, notes_path, fix_nonscattering=False):
     total_fixtures = sum(fr.n_fixtures for fr in functions)
 
     # aggregate convergence figures (TASK 1)
-    from verify import plots
+    from harness import plots
     rtols = sorted({float(os_["max_rel_err"])
                     for f in tol.get("functions", {}).values()
                     for os_ in f.get("outputs", {}).values()
@@ -670,9 +670,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Mie MATLAB->Python verification")
     ap.add_argument("--ref-dir", default=os.path.join(_ROOT, "reference_outputs"))
     ap.add_argument("--tol", default=os.path.join(_HERE, "tolerances.yaml"))
-    ap.add_argument("--notes", default=os.path.join(_ROOT, "VERIFICATION_NOTES.md"))
+    ap.add_argument("--notes", default=os.path.join(_ROOT, "docs", "VERIFICATION_NOTES.md"))
     ap.add_argument("--html", default=os.path.join(_ROOT, "report.html"))
-    ap.add_argument("--md", default=os.path.join(_ROOT, "verification_report.md"))
+    ap.add_argument("--md", default=os.path.join(_ROOT, "reports", "verification_report.md"))
     ap.add_argument("--fix-nonscattering", action="store_true",
                     help="run the port with the F2 fix (finite anisotropy at "
                          "m=1); affected rows are reported as DEVIATION")
@@ -686,7 +686,7 @@ def main(argv=None) -> int:
 
     data = run(args.ref_dir, args.tol, args.notes, args.fix_nonscattering)
 
-    from verify import report
+    from harness import report
     report.write_html(data, args.html)
     report.write_md(data, args.md)
 

@@ -1,7 +1,6 @@
 # Generated reports/data — exclude from GitHub's language statistics so the
 # actual MATLAB/Python code is what shows (HTML reports otherwise dominate).
 report.html linguist-generated=true
-verification_report.md linguist-generated=true
 reports/** linguist-generated=true
 tests/golden/** linguist-generated=true
 reference_outputs/** linguist-generated=true

@@ -1,7 +1,7 @@
 """MATLAB-compatibility helpers shared by the Mie port.
 
 Centralizes the small semantic differences between MATLAB and NumPy that would
-otherwise silently corrupt results. See VERIFICATION_NOTES.md section 3 (risk
+otherwise silently corrupt results. See docs/VERIFICATION_NOTES.md section 3 (risk
 table) for the full catalogue.
 """
 from __future__ import annotations
@@ -11,7 +11,7 @@ import numpy as np
 # Below this scattering efficiency the particle is treated as non-scattering:
 # qsca underflows toward zero and the anisotropy ratios (asy, qratio, g) become
 # a 0/0 indeterminate form. See risk R8 / finding F2. Must match
-# `non_scattering_qsca_floor` in verify/tolerances.yaml.
+# `non_scattering_qsca_floor` in harness/tolerances.yaml.
 NONSCATTER_QSCA_FLOOR = 1.0e-20
 
 

@@ -3,7 +3,7 @@
 **Project:** Verified MATLAB → Python migration of the Mätzler (2002) Mie
 scattering routines plus the Jacques/Brown `getMieScatter` wrapper.
 **Deliverable:** a verification harness proving numerical equivalence between the
-original unmodified MATLAB in `./matlab_src/` and the Python port, producing a
+original unmodified MATLAB in `./harness/matlab_src/` and the Python port, producing a
 single human-readable HTML report.
 
 This document is the Phase 1 (code analysis) and Phase 2 (test-corpus design)
@@ -39,7 +39,7 @@ parameter** `g = <cosθ>`.
 Octave/MATLAB read all three line-ending styles transparently, so the reference
 runner (Phase 3) can consume the originals unmodified. The `ä` characters live
 only in comments and do not affect numerics. **No edits will be made to
-`./matlab_src/`.**
+`./harness/matlab_src/`.**
 
 ---
 
@@ -60,7 +60,7 @@ demoMie (script, ENTRY, plotting/IO)
   identical to repeated `getMieScatter` calls and is covered by the
   `getMieScatter` fixtures. Verified by inspection + optional sweep fixture.
 
-### 1.2 `mie_abcd(m, x)` — `matlab_src/mie_abcd-v1.m`
+### 1.2 `mie_abcd(m, x)` — `harness/matlab_src/mie_abcd-v1.m`
 
 Computes the Mie coefficients `aₙ, bₙ, cₙ, dₙ` for orders `n = 1 … nmax`.
 
@@ -78,7 +78,7 @@ sequences `b1x, b1z, y1x` seeded with the `n = 0` closed forms
 `ax, az, ahx`; then the four coefficient ratios. `z = m·x` (complex when `m`
 complex). `bessely` is only ever evaluated at the **real** argument `x`.
 
-### 1.3 `mie(m, x)` — `matlab_src/mie-v1.m`
+### 1.3 `mie(m, x)` — `harness/matlab_src/mie-v1.m`
 
 Assembles scattering efficiencies from the coefficients.
 
@@ -116,7 +116,7 @@ backscatter `qb = |Σ (2n+1)(-1)ⁿ(aₙ-bₙ)|² / x²` (uses **conjugate** tra
 risk R3); asymmetry via the displaced `g1` array (rows = re/im of aₙ, bₙ shifted
 by one order).
 
-### 1.4 `getMieScatter(lambda, dia, fv, npar, nmed)` — `matlab_src/getMieScatter-v1.m`
+### 1.4 `getMieScatter(lambda, dia, fv, npar, nmed)` — `harness/matlab_src/getMieScatter-v1.m`
 
 Converts a single Mie result into tissue-optics coefficients.
 
@@ -145,7 +145,7 @@ I/O only — excluded from numerical comparison; return value `musgp` is the
 verified quantity. The printed line is verified by inspection / optional string
 capture.
 
-### 1.5 `demoMie` — `matlab_src/demoMie-v1.m` (script, EXCLUDED)
+### 1.5 `demoMie` — `harness/matlab_src/demoMie-v1.m` (script, EXCLUDED)
 
 Plotting/console driver. Sets `nmed=1` (air), `npar=1.33` (water), `vf=0.05`,
 `lambda = 0.5:0.1:14` µm, `dia = 5` µm; loops calling `getMieScatter`; makes

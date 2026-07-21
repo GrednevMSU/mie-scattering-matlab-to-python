@@ -2,7 +2,7 @@
 
 Golden reference values (frozen from the MATLAB run, tests/golden/) let the
 suite run standalone with no MATLAB/Octave. Tolerances come from the single
-source of truth, verify/tolerances.yaml.
+source of truth, harness/tolerances.yaml.
 """
 import json
 import os
@@ -21,7 +21,7 @@ if _ROOT not in sys.path:
 
 @pytest.fixture(scope="session")
 def tolerances():
-    with open(os.path.join(_ROOT, "verify", "tolerances.yaml"), encoding="utf-8") as fh:
+    with open(os.path.join(_ROOT, "harness", "tolerances.yaml"), encoding="utf-8") as fh:
         return yaml.safe_load(fh)
 
 

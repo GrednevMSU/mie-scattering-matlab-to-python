@@ -7,10 +7,10 @@ where MATLAB used `camelCase`.
 
 | MATLAB original | Python port | Symbol |
 |---|---|---|
-| `matlab_src/mie_abcd-v1.m` → `mie_abcd(m,x)` | `mie_py/mie_abcd.py` | `mie_abcd(m, x)` |
-| `matlab_src/mie-v1.m` → `mie(m,x)` | `mie_py/mie.py` | `mie(m, x)` |
-| `matlab_src/getMieScatter-v1.m` → `getMieScatter(...)` | `mie_py/get_mie_scatter.py` | `get_mie_scatter(lambda_, dia, fv, npar, nmed, verbose=False)` |
-| `matlab_src/demoMie-v1.m` (script) | `mie_py/demo_mie.py` | `main()`, `run_sweep(...)` — **excluded from numeric verification** |
+| `harness/matlab_src/mie_abcd-v1.m` → `mie_abcd(m,x)` | `mie_py/mie_abcd.py` | `mie_abcd(m, x)` |
+| `harness/matlab_src/mie-v1.m` → `mie(m,x)` | `mie_py/mie.py` | `mie(m, x)` |
+| `harness/matlab_src/getMieScatter-v1.m` → `getMieScatter(...)` | `mie_py/get_mie_scatter.py` | `get_mie_scatter(lambda_, dia, fv, npar, nmed, verbose=False)` |
+| `harness/matlab_src/demoMie-v1.m` (script) | `mie_py/demo_mie.py` | `main()`, `run_sweep(...)` — **excluded from numeric verification** |
 | — (new) | `mie_py/_compat.py` | `matlab_round(v)` — MATLAB round-half-away-from-zero |
 
 The originals carry the illegal-identifier suffix `-v1`; the reference runner

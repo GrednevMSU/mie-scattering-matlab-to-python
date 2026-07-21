@@ -1,6 +1,6 @@
 """Edge-branch unit tests: x==0 exact row, NaN policy (default + flag),
-out-of-domain x<0 raises. See VERIFICATION_NOTES.md (R8, R9) and
-ORIGINAL_CODE_FINDINGS.md (F2)."""
+out-of-domain x<0 raises. See docs/VERIFICATION_NOTES.md (R8, R9) and
+docs/ORIGINAL_CODE_FINDINGS.md (F2)."""
 import numpy as np
 import pytest
 

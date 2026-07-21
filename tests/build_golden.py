@@ -1,7 +1,7 @@
 """Freeze a committed golden dataset from the MATLAB reference outputs so the
 pytest suite runs standalone (no MATLAB/Octave needed in CI).
 
-Run once locally after `run_reference.m`:  python tests/build_golden.py
+Run once locally after `harness/run_reference.m`:  python tests/build_golden.py
 Writes tests/golden/scalars.json (all mie + getMieScatter) and
 tests/golden/coeffs.npz (a representative subset of mie_abcd matrices).
 """

@@ -1,14 +1,14 @@
 """Python port of the Mätzler (2002) Mie scattering routines + Jacques/Brown
 ``getMieScatter`` wrapper.
 
-Public API mirrors the original MATLAB functions (see NAME_MAP.md):
+Public API mirrors the original MATLAB functions (see docs/NAME_MAP.md):
 
-    mie_abcd(m, x)            -> (4, nmax) complex   (matlab_src/mie_abcd-v1.m)
-    mie(m, x)                 -> length-9 real       (matlab_src/mie-v1.m)
-    get_mie_scatter(...)      -> length-3 real       (matlab_src/getMieScatter-v1.m)
+    mie_abcd(m, x)            -> (4, nmax) complex   (harness/matlab_src/mie_abcd-v1.m)
+    mie(m, x)                 -> length-9 real       (harness/matlab_src/mie-v1.m)
+    get_mie_scatter(...)      -> length-3 real       (harness/matlab_src/getMieScatter-v1.m)
 
-Intentional deviations from the originals are logged in ORIGINAL_CODE_FINDINGS.md;
-numeric-semantic divergence handling is documented in VERIFICATION_NOTES.md §3.
+Intentional deviations from the originals are logged in docs/ORIGINAL_CODE_FINDINGS.md;
+numeric-semantic divergence handling is documented in docs/VERIFICATION_NOTES.md §3.
 """
 from __future__ import annotations
 

@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir ".[report]"
 VOLUME /out
 
 # Re-run the port against the committed golden and render the report.
-CMD ["python", "-m", "verify.compare", \
+CMD ["python", "-m", "harness.compare", \
      "--ref-dir", "/app/reference_outputs", \
      "--html", "/out/report.html", \
      "--md", "/out/verification_report.md"]

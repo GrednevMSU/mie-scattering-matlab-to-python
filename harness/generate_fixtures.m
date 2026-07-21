@@ -1,9 +1,9 @@
 function generate_fixtures()
 % generate_fixtures  Build the input corpus for the Mie migration verification.
 %
-%   Writes  fixtures/inputs_mie.mat, fixtures/inputs_mie_abcd.mat,
-%           fixtures/inputs_getMieScatter.mat   (all -v7, scipy.io-readable)
-%   and     fixtures/manifest.json              (human-readable description).
+%   Writes  ../fixtures/inputs_mie.mat, ../fixtures/inputs_mie_abcd.mat,
+%           ../fixtures/inputs_getMieScatter.mat (all -v7, scipy.io-readable)
+%   and     ../fixtures/manifest.json            (human-readable description).
 %
 %   Fixtures contain INPUTS ONLY. Expected outputs are produced later by the
 %   reference runner (Phase 3) so the corpus cannot be biased by the port.
@@ -18,7 +18,7 @@ function generate_fixtures()
 %
 %   Octave- and MATLAB-compatible. Run from any directory:  generate_fixtures
 %
-%   See VERIFICATION_NOTES.md sections 5.4-5.5 for rationale.
+%   See docs/VERIFICATION_NOTES.md sections 5.4-5.5 for rationale.
 
     % ---- reproducibility --------------------------------------------------
     SEED = 20260707;
@@ -47,7 +47,7 @@ function generate_fixtures()
     % wavelengths spanning its 0.5:0.1:14 range.
     % NOTE: nmed is stored REAL (medium is non-absorbing in this band). A
     % complex nmed would make the size parameter complex -- outside the
-    % verified envelope (ORIGINAL_CODE_FINDINGS.md F4). npar may be complex
+    % verified envelope (docs/ORIGINAL_CODE_FINDINGS.md F4). npar may be complex
     % (absorbing particles).
     demo_lam = [0.5 1.0 2.5 8.0 14.0];
     for k = 1:numel(demo_lam)
@@ -160,7 +160,7 @@ function generate_fixtures()
     % ======================================================================
     % WRITE OUTPUTS
     % ======================================================================
-    outdir = fullfile(this_dir(), 'fixtures');
+    outdir = fullfile(fileparts(this_dir()), 'fixtures');  % ../fixtures (repo root)
     if ~exist(outdir, 'dir'); mkdir(outdir); end
 
     % mie: full MX set (includes edge_x0)

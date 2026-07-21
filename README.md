@@ -1,10 +1,6 @@
 # Mie Scattering — Verified MATLAB → Python Migration
 
-A Python port of the Mätzler (2002) Mie-scattering routines (`mie`, `mie_abcd`)
-and the Jacques/Brown `getMieScatter` wrapper, delivered **with a verification
-harness that proves the Python results reproduce the original MATLAB
-numerically** — 714 seeded input cases, per-output tolerances, and a single
-colour-coded report you can read at a glance.
+A Python port of the Mätzler (2002) Mie-scattering routines (`mie`, `mie_abcd`) and the Jacques/Brown `getMieScatter` wrapper, delivered **with a differential test harness that proves the Python results reproduce the original MATLAB numerically** — not just "physically plausible," but matched to the original code's own numbers.
 
 [![CI](https://github.com/GrednevMSU/mie-scattering-matlab-to-python/actions/workflows/verify.yml/badge.svg)](https://github.com/GrednevMSU/mie-scattering-matlab-to-python/actions/workflows/verify.yml)
 ![Python](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue)
@@ -18,24 +14,25 @@ colour-coded report you can read at a glance.
 
 ---
 
-## Executive summary of the verification
+## The result, up front
 
-The Python translation was run against the original MATLAB on **714 independent
-input cases** (8 documented usage scenarios, seeded and reproducible). Every
-compared value agrees within the agreed engineering tolerances — worst relative
-error ~2×10⁻⁹, driven by high-order complex-argument Bessel functions and
-independently confirmed to ~10⁻¹² absolute. Validated live against **MATLAB
-R2025a** and **GNU Octave 11.3**, and cross-checked against an independent
-Bohren–Huffman implementation (~10⁻¹²). The only intentional differences from
-MATLAB are documented (suppressed console output; a NaN-vs-finite value in the
-physically-undefined no-scattering case) and affect no verified quantity.
+**PASSED.** The Python translation was run against the original MATLAB on
+**714 independent input cases** (8 documented usage scenarios, seeded and
+reproducible). Every compared value agrees within the agreed engineering
+tolerances — worst relative error ~2×10⁻⁹, driven by high-order
+complex-argument Bessel functions and independently confirmed to ~10⁻¹²
+absolute. Validated live against **MATLAB R2025a** and **GNU Octave 11.3**,
+and cross-checked against an independent Bohren–Huffman implementation
+(~10⁻¹²). The only intentional differences from MATLAB are documented
+(suppressed console output; a NaN-vs-finite value in the physically-undefined
+no-scattering case) and affect no verified quantity.
 
 ![reference vs python](reports/figures/reference_vs_python.png)
 
-*MATLAB reference vs Python port for every numeric output and coefficient across
-all fixtures; points lie on the y = x line. Full interactive report:
+*MATLAB reference vs Python port for every numeric output and coefficient
+across all fixtures; points lie on the y = x line. Full interactive report:
 [`report.html`](report.html) (open the raw file) — see also the
-[scenario coverage matrix and branch map](verification_report.md).*
+[scenario coverage matrix and branch map](reports/verification_report.md).*
 
 ---
 
@@ -74,6 +71,24 @@ and a cloud Octave run in CI.
 
 ---
 
+## How this differs from existing Mie solvers
+
+General-purpose Python Mie packages (e.g. `miepython`, `PyMieScatt`) implement
+the Bohren–Huffman algorithm independently and are a fine choice for new work.
+This repository does something narrower and, for a migration, more valuable:
+it is a **provably faithful port of one specific legacy codebase** — the exact
+`mie`/`mie_abcd`/`getMieScatter` MATLAB a client already has deployed, already
+validated against their instruments, and already embedded in downstream
+tooling that expects its exact numbers. The deliverable isn't "a Mie
+calculator that gets the physics right" — it's evidence that *this* Python
+function returns what *that* MATLAB function returns, case by case, with the
+divergence risks (rounding, special-function branch cuts, indexing) named and
+tested. If a generic library already meets your need, use it; this exists for
+the case where "close enough physically" isn't good enough and you need to
+keep your original code's numbers.
+
+---
+
 ## Quickstart (use the port)
 
 ```bash
@@ -92,33 +107,48 @@ mus, g, musp = get_mie_scatter(  # tissue-optics wrapper -> [mus, g, musp] (cm^-
 
 A runnable tour (usage + both demo scenarios + a verification teaser) is in
 [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb). The MATLAB↔Python
-symbol map is in [`NAME_MAP.md`](NAME_MAP.md).
+symbol map is in [`docs/NAME_MAP.md`](docs/NAME_MAP.md).
 
 ---
 
-## Architecture
+## Repository layout
 
-The original MATLAB in `matlab_src/` is the source of truth and is **never
-modified**. `generate_fixtures.m` writes a fixed, seeded corpus (inputs are
-*data*, so the test set cannot be biased by the port). `run_reference.m` runs the
-unmodified MATLAB on that corpus and stores golden outputs. The port in `mie_py/`
-mirrors it function-for-function; `verify/compare.py` re-runs the port on the
-same inputs, compares against the golden reference using the per-output
-tolerances in `verify/tolerances.yaml`, and renders `report.html`. Non-zero exit
-on any failure — it doubles as a CI gate.
+Root holds only what a first-time visitor needs; everything else is grouped
+by purpose so the structure reads as intentional, not sprawling.
 
 ```
-   matlab_src/  (ORIGINAL MATLAB — never modified)
-        │  generate_fixtures.m  ──►  fixtures/ + manifest.json (seeded corpus, SHA-256)
-        │  run_reference.m      ──►  reference_outputs/         (golden outputs)
+README.md · LICENSE · THIRD_PARTY_NOTICES.md      first-minute essentials
+verify.sh · verify.bat                            one-command entry point
+report.html                                       the golden, pre-generated report
+mie_py/                                            the Python port (numpy/scipy)
+
+harness/            generate_fixtures.m, run_reference.m, matlab_src/
+                    (ORIGINAL MATLAB, untouched), compare.py, report.py,
+                    plots.py, tolerances.yaml — the whole verification engine
+fixtures/           the seeded input corpus + manifest.json (SHA-256)
+reference_outputs/  golden MATLAB outputs, committed for MATLAB-free reruns
+reports/            live verification_report.md, figures/, archived report versions
+docs/               methodology notes, findings, name map, changelogs, whitepaper
+tests/              pytest suite against committed MATLAB golden (no MATLAB needed)
+bench/              MATLAB-vs-Python timing scripts + committed results
+notebooks/          quickstart.ipynb
+.github/workflows/  CI: Octave verify + pytest matrix + notebook + lint
+```
+
+Architecture, in one picture:
+
+```
+   harness/matlab_src/  (ORIGINAL MATLAB — never modified)
+        │  harness/generate_fixtures.m ──► fixtures/ + manifest.json (seeded corpus, SHA-256)
+        │  harness/run_reference.m     ──► reference_outputs/         (golden outputs)
         ▼
    ┌──────────────────┐     same inputs      ┌────────────────────┐
    │  MATLAB / Octave  │◄────────────────────►│   mie_py/  (PORT)  │
    └──────────────────┘                      └────────────────────┘
                      \                        /
-                      \   verify/compare.py  /   (tolerances.yaml)
+                      \  harness/compare.py  /   (tolerances.yaml)
                        ▼                      ▼
-              report.html  +  verification_report.md  (+ figures)
+              report.html  +  reports/verification_report.md  (+ figures)
 ```
 
 Reproduce the report **without MATLAB** (uses the committed golden):
@@ -133,7 +163,7 @@ docker run --rm -v "$PWD/out:/out" mie-verify   # writes out/report.html
 ## Benchmark
 
 Single-machine `mie()` timing (MATLAB R2025a vs Python on this hardware); see
-[`BENCHMARK.md`](BENCHMARK.md) for methodology and caveats.
+[`docs/BENCHMARK.md`](docs/BENCHMARK.md) for methodology and caveats.
 
 | x | nmax | Python [µs] | MATLAB [µs] | ratio |
 |---|---|---|---|---|
@@ -141,24 +171,27 @@ Single-machine `mie()` timing (MATLAB R2025a vs Python on this hardware); see
 | 50 | 67 | 335.1 | 593.8 | 0.56× |
 | 150 | 173 | 1743 | 1761 | 0.99× |
 
-The port is ~2× faster on short series and reaches parity on long ones. Speed is
-**not** a project goal; timing is shown for transparency. Numbers vary with
-hardware and BLAS.
+The port is ~2× faster on short series and reaches parity on long ones. Speed
+is **not** a project goal; timing is shown for transparency. Numbers vary
+with hardware and BLAS.
 
 ---
 
 ## Methodology & scope
 
-- [`VERIFICATION_NOTES.md`](VERIFICATION_NOTES.md) — function inventory, the risk
-  table of every MATLAB↔Python divergence hazard (nmax rounding, half-integer
-  Bessel functions, conjugate transpose, non-scattering singularities…),
-  tolerance justifications, corpus design.
-- [`ORIGINAL_CODE_FINDINGS.md`](ORIGINAL_CODE_FINDINGS.md) — documented
-  deviations (F1–F6) and the two review claims that were **not** defects.
+- [`docs/VERIFICATION_NOTES.md`](docs/VERIFICATION_NOTES.md) — function
+  inventory, the risk table of every MATLAB↔Python divergence hazard (nmax
+  rounding, half-integer Bessel functions, conjugate transpose, non-scattering
+  singularities…), tolerance justifications, corpus design.
+- [`docs/ORIGINAL_CODE_FINDINGS.md`](docs/ORIGINAL_CODE_FINDINGS.md) —
+  documented deviations (F1–F6) and the two review claims that were **not**
+  defects.
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — provenance and license
   status of the original MATLAB.
 - [`docs/whitepaper.md`](docs/whitepaper.md) — methodology write-up
   (placeholder / outline).
+- [`docs/CORPUS_CHANGELOG.md`](docs/CORPUS_CHANGELOG.md) — audit trail for the
+  fixture corpus itself, independent of the repo's own release history.
 
 **Verified envelope:** tissue-optics refractive indices (real 1.0–1.6), absorbing
 particles up to `Im(npar)=0.1`, non-absorbing (real) medium, size parameter
@@ -197,19 +230,5 @@ on code size, algorithm complexity, and required envelope — contact for a quot
 
 ---
 
-## Repository layout
-
-```
-matlab_src/         original MATLAB (untouched, third-party — see THIRD_PARTY_NOTICES.md)
-mie_py/             Python port (numpy/scipy)
-verify/             compare.py, report.py, plots.py, tolerances.yaml
-tests/              pytest suite + committed MATLAB golden
-bench/              benchmark.py, bench_matlab.m, BENCHMARK output
-notebooks/          quickstart.ipynb
-reports/            golden report.html + figures (v1 archived, v2 current)
-generate_fixtures.m · run_reference.m · verify.sh · verify.bat · Dockerfile
-VERIFICATION_NOTES.md · ORIGINAL_CODE_FINDINGS.md · NAME_MAP.md · CHANGELOG.md
-```
-
-License: [MIT](LICENSE) for the port and harness; `matlab_src/` is third-party —
-see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+License: [MIT](LICENSE) for the port and harness; `harness/matlab_src/` is
+third-party — see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

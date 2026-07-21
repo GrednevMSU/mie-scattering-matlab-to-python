@@ -49,10 +49,10 @@ run_matlab_code() {
 }
 
 # -------------------------------------------------------------------------
-# 2. generate fixtures + reference outputs from the UNMODIFIED matlab_src
+# 2. generate fixtures + reference outputs from the UNMODIFIED harness/matlab_src
 # -------------------------------------------------------------------------
 echo ">> [$ENGINE] generating fixtures and golden reference outputs ..."
-run_matlab_code "cd('$DIR'); generate_fixtures; run_reference;"
+run_matlab_code "cd('$DIR'); addpath('harness'); generate_fixtures; run_reference;"
 
 # -------------------------------------------------------------------------
 # 3. Python side: venv + deps, then compare
@@ -69,7 +69,7 @@ python -m pip install --quiet -r requirements.txt
 
 echo ">> running the comparison engine ..."
 set +e
-python -m verify.compare
+python -m harness.compare
 CODE=$?
 set -e
 

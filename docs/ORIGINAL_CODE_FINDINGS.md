@@ -10,7 +10,7 @@ does with no flags.
 ---
 
 ## F1 — `mie` has no branch for `x < 0` (undefined output)
-- **Where:** `matlab_src/mie-v1.m` lines 15-47 (`if x==0 … elseif x>0 … end`).
+- **Where:** `harness/matlab_src/mie-v1.m` lines 15-47 (`if x==0 … elseif x>0 … end`).
 - **Issue:** For `x < 0` neither branch runs, so `result` is never assigned and
   MATLAB raises *"Output argument 'result' not assigned"*.
 - **Sev:** Low. Negative `x` is unphysical (`x = π·dia·nmed/λ` with all factors
@@ -83,7 +83,7 @@ does with no flags.
 - **Issue:** A **documentation fossil**. In the upstream Jacques distribution
   the core file was named `Mie.m` (capital) on a case-insensitive (Windows/mac)
   filesystem, while the call is lowercase `mie` — which breaks on a
-  case-sensitive filesystem (Linux/Octave). **In the delivered `matlab_src/`
+  case-sensitive filesystem (Linux/Octave). **In the delivered `harness/matlab_src/`
   this is NOT an active bug:** the file is `mie-v1.m` and the reference runner
   stages it as lowercase `mie.m`, matching the lowercase call. Only the *comment*
   still says `Mie.m`.
